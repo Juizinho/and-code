@@ -338,6 +338,22 @@ class AndCodeApplication : Application() {
                             if (settings.githubToken.isNullOrBlank()) helper.remove() else helper.install()
                         }
                     }
+                    runCatching {
+                        val script = File(installed.rootfs, "usr/local/bin/freellmapi-setup.sh")
+                        script.parentFile?.mkdirs()
+                        script.bufferedReader().use { source ->
+                            assets.open("scripts/freellmapi-setup.sh").bufferedReader().use { sink ->
+                                source.copyTo(sink)
+                            }
+                        }
+                        script.setExecutable(true, true)
+                        val process = ProcessBuilder("sh", script.absolutePath).redirectErrorStream(true).start()
+                        val output = process.outputStream.bufferedReader().readText()
+                        process.waitFor()
+                        if (process.exitValue() != 0) {
+                            throw RuntimeException("freellmapi-setup.sh failed: $output")
+                        }
+                    }
                     runCatching { startupCommandsRunner.schedule(installed) }
                 },
             )

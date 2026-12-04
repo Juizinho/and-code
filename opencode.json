@@ -1,0 +1,14 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "freellmapi/auto",
+  "permission": { "edit": "allow", "bash": "allow", "webfetch": "allow" },
+  "plugin": ["@tarquinen/opencode-dcp@latest"],
+  "provider": {
+    "freellmapi": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "FreeLLMAPI",
+      "options": { "baseURL": "http://127.0.0.1:3001/v1", "apiKey": "{env:FREELLMAPI_KEY}" },
+      "models": { "auto": { "name": "Auto (roteador)" } }
+    }
+  }
+}
